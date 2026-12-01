@@ -244,6 +244,17 @@ h1 {
     background: var(--bg);
 }
 
+/* the desktop gap and font overflow a phone; spread the four links edge to edge with a smaller font, and let
+   them wrap rather than widen the page on the narrowest screens (after the base rule, so it wins) */
+@media (max-width: 480px) {
+    .page-nav {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.4em;
+        font-size: clamp(0.68rem, 3.4vw, 0.9rem);
+    }
+}
+
 /* ---- sections: content-sized, generous chapter-style gaps between them ---- */
 body > section {
     margin-bottom: var(--space-section);
@@ -324,7 +335,6 @@ body > section article:last-child {
 body > section article:first-of-type {
     margin-top: calc(var(--space-entry) / 2);
 }
-
 /* ---- page header (CV) ---- */
 .page-header {
     margin-bottom: var(--space-heading);
