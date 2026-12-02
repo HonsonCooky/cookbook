@@ -257,35 +257,75 @@ h1 {
 
 /* ---- sections: content-sized, generous chapter-style gaps between them ---- */
 body > section {
-    margin-bottom: var(--space-section);
     /* anchor jumps land below the sticky nav, not underneath it */
     scroll-margin-top: calc(var(--space-unit) * 2);
 }
 
-body > section:last-child {
-    margin-bottom: 0;
+/* Sections are separated by a rule between them, not under their headings. The rule is its own block, so the
+   section gap splits into two equal margins, one either side of it. */
+body > section + section {
+    margin-top: calc(var(--space-section) / 2);
+}
+
+body > section + section::before {
+    content: "";
+    display: block;
+    border-top: 2px solid var(--border);
+    margin-bottom: calc(var(--space-section) / 2);
 }
 
 h2 {
     font-family: var(--font-title);
     color: var(--fg);
-    font-size: 1.75rem;
-    font-weight: 600;
+    /* large and light: section headers read as quiet chapter titles (the CV sets its own h2 in cv.css) */
+    font-size: 2.5rem;
+    font-weight: 300;
     margin: 0 0 var(--space-heading) 0;
-    border-bottom: 2px solid var(--border);
-    padding-bottom: 0.2em;
 }
 
+/* entry titles: the place leads (larger and semibold) and the role follows in a lighter italic, so the title line
+   outranks the bullet labels beneath it */
 h3 {
     font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
     margin: 0;
+}
+
+h3 em {
+    font-weight: 400;
+}
+
+/* ---- Experience and Education: a small chevron in the gap between entries, left-aligned with the bullet text and
+   pointing up towards the more recent entry, so the list reads as a quiet timeline. Drawn as a rotated corner, so
+   no glyphs or markup. ---- */
+#experience article + article,
+#education article + article {
+    position: relative;
+}
+
+#experience article + article::before,
+#education article + article::before {
+    content: "";
+    position: absolute;
+    /* the chevron's left edge lines up with the first letter of the bullet text (the list's 1.2ch padding); the
+       0.125rem makes up for the rotated corner reaching past its box */
+    left: calc(1.2ch + 0.125rem);
+    top: calc(var(--space-entry) / -2);
+    width: 0.6rem;
+    height: 0.6rem;
+    border-top: 3px solid var(--fg-muted);
+    border-left: 3px solid var(--fg-muted);
+    opacity: 0.5;
+    transform: translateY(-25%) rotate(45deg);
 }
 
 h4 {
     display: inline;
     font-family: var(--font-title);
     font-size: 1em;
-    font-weight: 700;
+    font-weight: 600;
     margin: 0;
 }
 
@@ -334,8 +374,7 @@ body > section article:last-child {
    tight (blog body, interests intro). */
 body > section article:first-of-type {
     margin-top: calc(var(--space-entry) / 2);
-}
-/* ---- page header (CV) ---- */
+}/* ---- page header (CV) ---- */
 .page-header {
     margin-bottom: var(--space-heading);
 }
